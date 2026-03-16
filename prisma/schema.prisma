@@ -10,3 +10,22 @@ generator client {
 datasource db {
   provider = "mysql"
 }
+
+model User {
+  id         String   @id @default(uuid())
+  email      String   @unique
+  name       String
+  created_at DateTime @default(now())
+  post       post[]
+}
+
+model post {
+  id         String   @id @default(uuid())
+  title      String
+  sub_title  String?
+  content    String   @db.Text
+  user_id    String
+  created_at DateTime @default(now())
+
+  user User @relation(fields: [user_id], references: [id])
+}
